@@ -1990,6 +1990,8 @@ window.addEventListener('unhandledrejection', (e) =>
   if (demoCore) {
     $('#gate-office').textContent = 'Enter the office demo →';
     $('#gate-office').classList.remove('hidden');
+    // ?demo=1 skips the gate and opens the office demo directly (used by wes-griffin.com previews).
+    if (new URLSearchParams(location.search).get('demo')) return enterStaff();
     return showLogin();
   }
   if (authRequired) {
